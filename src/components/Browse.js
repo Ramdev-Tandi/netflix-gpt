@@ -10,8 +10,9 @@ const Browse = () => {
     const showGptSearch = useSelector(store => store.gpt.showGptSearch);
     useNowPlayingMovies();
     usePopularMovies();
+    
     return (
-        <div>
+        <div className="overflow-x-hidden w-full min-h-screen bg-black">
             <Header />
             {showGptSearch ? (
                 <GptSearch />
@@ -21,7 +22,8 @@ const Browse = () => {
                     <SecondaryContainer />
                 </>
             )}
-        </div>)
+        </div>
+    );
 };
 
 export default Browse;

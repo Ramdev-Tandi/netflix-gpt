@@ -11,7 +11,7 @@ const MainContainer = () => {
 
     const { original_title, overview, id } = mainMovie;
     return (
-        <div>
+        <div className="relative z-0 -mt-7 sm:mt-2 md:mt-0">
             <VideoTitle title={original_title} overview={overview} />
             <VideoBackground movieId={id} />
         </div>

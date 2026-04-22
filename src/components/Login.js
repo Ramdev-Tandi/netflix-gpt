@@ -6,8 +6,7 @@ import { auth } from "../utils/firebase";
 import { useDispatch } from "react-redux";
 import { addUser } from "../utils/userSlice";
 import { USER_AVATAR } from "../utils/constants";
-import {BG_URL} from "../utils/constants";
-
+import { BG_URL } from "../utils/constants";
 
 const Login = () => {
     const [isSignInForm, setIsSignInForm] = useState(true);
@@ -19,17 +18,11 @@ const Login = () => {
     const password = useRef(null);
 
     const handleButtonClick = () => {
-        //Validate the form data
-        // console.log(email.current.value);
-        // console.log(password.current.value);
         const message = checkValidData(email.current.value, password.current.value);
         setErrorMessage(message);
         if (message) return;
 
-        // console.log("kifl", auth);
-        // console.log(createUserWithEmailAndPassword)
         if (!isSignInForm) {
-            // Sign Up Login
             createUserWithEmailAndPassword(auth, email.current.value, password.current.value)
                 .then((userCredential) => {
                     const user = userCredential.user;
@@ -52,12 +45,9 @@ const Login = () => {
                 });
         }
         else {
-            // Sign In Login
             signInWithEmailAndPassword(auth, email.current.value, password.current.value)
                 .then((userCredential) => {
-                    // Signed in 
                     const user = userCredential.user;
-                    // console.log(user);
                 })
                 .catch((error) => {
                     const errorCode = error.code;
@@ -70,20 +60,64 @@ const Login = () => {
     const toggleSignInForm = () => {
         setIsSignInForm(!isSignInForm);
     };
+
     return (
         <div>
             <Header />
-            <div className="absolute">
-                <img src={BG_URL} alt="logo" />
+            <div className="fixed inset-0 -z-10">
+                <img
+                    src={BG_URL}
+                    alt="logo"
+                    className="w-full h-full object-cover"
+                />
             </div>
-            <form onSubmit={(e) => e.preventDefault()} className="w-3/12 absolute p-12 bg-black my-36 mx-auto right-0 left-0 text-white rounded-lg bg-opacity-80">
-                <h1 className="font-bold text-3xl py-4">{isSignInForm ? "Sign In" : "Sign Up"}</h1>
-                {!isSignInForm && (<input ref={name} type="text" placeholder="Full Name" className="p-4 my-4 w-full bg-gray-700" />)}
-                <input ref={email} type="text" placeholder="Email Address" className="p-4 my-4 w-full bg-gray-700" />
-                <input ref={password} type="password" placeholder="Password" className="p-4 my-4 w-full bg-gray-700" />
-                <p className="text-red-500 font-bold text-lg py-2">{errorMessage}</p>
-                <button className="p-4 my-6 bg-red-700 w-full rounded-lg" onClick={handleButtonClick}>{isSignInForm ? "Sign In" : "Sign Up"}</button>
-                <p className="py-6 cursor-pointer" onClick={toggleSignInForm}>{isSignInForm ? "New to Netflix? Sign Up Now" : "Already registered? Sign In Now"}</p>
+            <form onSubmit={(e) => e.preventDefault()}
+                className="w-[90%] sm:w-10/12 md:w-8/12 lg:w-5/12 xl:w-4/12 2xl:w-3/12 
+                           absolute p-6 sm:p-8 md:p-10 lg:p-12 
+                           bg-black my-20 sm:my-24 md:my-28 lg:my-36 
+                           mx-auto right-0 left-0 text-white rounded-lg bg-opacity-80">
+                <h1 className="font-bold text-2xl sm:text-3xl md:text-4xl py-2 sm:py-3 md:py-4">
+                    {isSignInForm ? "Sign In" : "Sign Up"}
+                </h1>
+
+                {!isSignInForm && (
+                    <input
+                        ref={name}
+                        type="text"
+                        placeholder="Full Name"
+                        className="p-2 sm:p-3 md:p-4 my-2 sm:my-3 md:my-4 w-full bg-gray-700 rounded-lg text-sm sm:text-base"
+                    />
+                )}
+
+                <input
+                    ref={email}
+                    type="text"
+                    placeholder="Email Address"
+                    className="p-2 sm:p-3 md:p-4 my-2 sm:my-3 md:my-4 w-full bg-gray-700 rounded-lg text-sm sm:text-base"
+                />
+
+                <input
+                    ref={password}
+                    type="password"
+                    placeholder="Password"
+                    className="p-2 sm:p-3 md:p-4 my-2 sm:my-3 md:my-4 w-full bg-gray-700 rounded-lg text-sm sm:text-base"
+                />
+
+                <p className="text-red-500 font-bold text-sm sm:text-base md:text-lg py-2">
+                    {errorMessage}
+                </p>
+
+                <button
+                    className="p-2 sm:p-3 md:p-4 my-4 sm:my-5 md:my-6 bg-red-700 w-full rounded-lg text-sm sm:text-base hover:bg-red-800 transition duration-300"
+                    onClick={handleButtonClick}
+                >
+                    {isSignInForm ? "Sign In" : "Sign Up"}
+                </button>
+
+                <p className="py-4 sm:py-5 md:py-6 cursor-pointer text-sm sm:text-base hover:underline"
+                    onClick={toggleSignInForm}>
+                    {isSignInForm ? "New to Netflix? Sign Up Now" : "Already registered? Sign In Now"}
+                </p>
             </form>
         </div>
     );
